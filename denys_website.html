@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denys Website</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #14b8a6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .page-transition {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-teal-600 text-white sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Denys Website</h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li><button onclick="showPage('home')" class="nav-link">Home</button></li>
+                <li><button onclick="showPage('attractions')" class="nav-link">Attractions</button></li>
+                <li><button onclick="showPage('shop')" class="nav-link">Shop & Cafe</button></li>
+                <li><button onclick="showPage('visit')" class="nav-link">Visit</button></li>
+                <li><button onclick="showPage('contact')" class="nav-link">Contact</button></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-grow">
+
+<!-- HOME -->
+<div id="page-home" class="page-transition">
+    <section class="bg-teal-500 h-[400px] flex items-center justify-center text-white text-center">
+        <div>
+            <h2 class="text-5xl font-bold mb-4">Welcome to Denys Website</h2>
+            <p class="text-xl mb-6">A fun and professional visitor attraction for everyone</p>
+            <button onclick="showPage('visit')" class="bg-white text-teal-600 px-6 py-3 rounded-full font-bold">
+                View Opening Times
+            </button>
+        </div>
+    </section>
+</div>
+
+<!-- ATTRACTIONS -->
+<div id="page-attractions" class="hidden page-transition container mx-auto px-4 py-12">
+    <h2 class="text-4xl font-bold text-teal-600 mb-8">Attractions</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-white p-6 rounded-xl shadow">
+            <div class="text-4xl mb-3">🐑</div>
+            <h3 class="text-xl font-bold mb-2">Small Petting Zoo</h3>
+            <p class="text-gray-700">
+                Meet friendly farm animals including goats, sheep and chickens.
+                Ideal for families and young children.
+            </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+            <div class="text-4xl mb-3">🛝</div>
+            <h3 class="text-xl font-bold mb-2">Play Park</h3>
+            <p class="text-gray-700">
+                A safe and fun outdoor play area where children can run, climb and explore.
+            </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow">
+            <div class="text-4xl mb-3">🌲</div>
+            <h3 class="text-xl font-bold mb-2">Scenic Walks</h3>
+            <p class="text-gray-700">
+                Enjoy peaceful countryside walks around the farm, perfect for day trippers
+                and travellers.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- SHOP -->
+<div id="page-shop" class="hidden page-transition container mx-auto px-4 py-12">
+    <h2 class="text-4xl font-bold text-teal-600 mb-6">Shop & Cafe</h2>
+    <p class="text-gray-700 max-w-2xl">
+        Our farm shop sells fresh local produce and plants. The cafe offers homemade food
+        and is a perfect stop between Edinburgh and Carlisle.
+    </p>
+</div>
+
+<!-- VISIT -->
+<div id="page-visit" class="hidden page-transition container mx-auto px-4 py-12">
+    <h2 class="text-4xl font-bold text-teal-600 mb-6">Opening Times</h2>
+
+    <table class="w-full max-w-md bg-white shadow rounded-lg">
+        <tr class="border-b"><td class="p-3">Monday – Friday</td><td class="p-3 text-right">09:00 – 17:00</td></tr>
+        <tr class="border-b"><td class="p-3">Saturday</td><td class="p-3 text-right">10:00 – 18:00</td></tr>
+        <tr><td class="p-3">Sunday</td><td class="p-3 text-right">10:00 – 16:00</td></tr>
+    </table>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="hidden page-transition container mx-auto px-4 py-12">
+    <h2 class="text-4xl font-bold text-teal-600 mb-6 text-center">Contact Us</h2>
+
+    <form class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow space-y-4">
+        <input type="text" placeholder="Name" class="w-full border p-3 rounded">
+        <input type="email" placeholder="Email" class="w-full border p-3 rounded">
+        <textarea placeholder="Message" class="w-full border p-3 rounded"></textarea>
+        <button class="bg-teal-600 text-white px-6 py-3 rounded-full font-bold">
+            Send Message
+        </button>
+    </form>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 text-center py-6">
+    <p class="text-white font-semibold">Denys Website</p>
+    <p class="text-sm">&copy; 2025</p>
+</footer>
+
+<!-- JS -->
+<script>
+function showPage(pageId) {
+    const pages = ['home', 'attractions', 'shop', 'visit', 'contact'];
+    pages.forEach(p => {
+        document.getElementById('page-' + p).classList.add('hidden');
+    });
+    document.getElementById('page-' + pageId).classList.remove('hidden');
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
